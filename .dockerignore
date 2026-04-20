@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────
+# .dockerignore compartilhado (build context = raiz do repo)
+# Aplica-se aos Dockerfiles de back-end/openclaude e front-end.
+# ─────────────────────────────────────────────────────────────
+
+# Git / IDE
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+.cursor
+.claude
+
+# Logs / debug
+*.log
+debug-*.log
+
+# node_modules locais (o Dockerfile faz npm ci dentro do container)
+**/node_modules
+
+# Builds locais
+**/dist
+**/build
+**/.next
+**/.turbo
+
+# Uploads e workspaces de DEV (nunca deve ir pra imagem)
+back-end/openclaude/uploads
+back-end/openclaude/workspaces
+workspaces
+
+# Ambiente local
+**/.env
+**/.env.*
+!**/.env.example
+
+# Caches
+**/.cache
+**/.parcel-cache
+**/coverage
+**/.nyc_output
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Documentacao que nao precisa no runtime
+docs
+*.md
+!back-end/openclaude/DEPLOYMENT.md
+!README.md
+
+# Testes
+**/test
+**/tests
+**/__tests__
+**/*.test.ts
+**/*.spec.ts
+**/*.smoke-test.ts
